@@ -314,6 +314,7 @@ h1.hero-title .name-highlight::after {
 .hero-art {
   position: relative;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
 }

@@ -100,6 +100,10 @@ export default function App() {
               Me! 👋
             </div>
           </div>
+          
+          <a href="/Resume_L.pdf" target="_blank" rel="noopener noreferrer" className="btn-sketch" style={{ marginTop: '20px' }}>
+            📄 View Resume
+          </a>
         </div>
       </div>
 
