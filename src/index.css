@@ -20,6 +20,24 @@
   --highlight: #f5d76e;
   --highlight2: #b8e0c8;
   --sketch-border: #1a1a1a;
+  --notebook-spine: #f4a0a0;
+}
+
+[data-theme='dark'] {
+  --ink: #f8f5ef;
+  --ink-light: #d1cbbd;
+  --ink-faint: #8a8579;
+  --paper: #1a1a1a;
+  --paper-dark: #242424;
+  --paper-ruled: #333333;
+  --accent: #e5824c;
+  --accent2: #6ba67f;
+  --accent3: #587abf;
+  --highlight: #b28a10;
+  --highlight2: #2f5f43;
+  --sketch-border: #f8f5ef;
+  --notebook-spine: #8f3b3b;
+  --image-blend: normal;
 }
 
 body {
@@ -44,7 +62,7 @@ body::before {
 
 .ruled-section {
   background-image: repeating-linear-gradient(
-    transparent, transparent 27px, #d4cec4 27px, #d4cec4 28px
+    transparent, transparent 27px, var(--paper-ruled) 27px, var(--paper-ruled) 28px
   );
   background-color: var(--paper);
 }
@@ -332,7 +350,7 @@ h1.hero-title .name-highlight::after {
   object-position: top;
   border-radius: 3px;
   filter: grayscale(20%) contrast(1.05); /* Avoid invalid url(#sketch-filter) */
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--image-blend, multiply);
 }
 
 .annotation {
@@ -521,7 +539,7 @@ h1.hero-title .name-highlight::after {
   left: 48px;
   top: 0; bottom: 0;
   width: 1px;
-  background: #f4a0a0;
+  background: var(--notebook-spine);
   opacity: 0.5;
 }
 
@@ -529,7 +547,7 @@ h1.hero-title .name-highlight::after {
   position: absolute;
   inset: 0;
   background-image: repeating-linear-gradient(
-    transparent, transparent 24px, #d4cec4 24px, #d4cec4 25px
+    transparent, transparent 24px, var(--paper-ruled) 24px, var(--paper-ruled) 25px
   );
   pointer-events: none;
   opacity: 0.4;
@@ -806,12 +824,12 @@ h1.hero-title .name-highlight::after {
     CONTACT
 ===================== */
 .contact-section {
-  background: var(--ink);
-  color: var(--paper);
-  border-top: 3px solid var(--ink);
+  background: #1a1a1a;
+  color: #f8f5ef;
+  border-top: 3px solid #1a1a1a;
 }
 
-.contact-section .section-title { color: var(--paper); }
+.contact-section .section-title { color: #f8f5ef; }
 .contact-section .section-label { color: rgba(248,245,239,0.5); }
 .contact-section .section-label::before { background: var(--highlight); }
 
@@ -840,7 +858,7 @@ h1.hero-title .name-highlight::after {
   border: 1.5px solid rgba(248,245,239,0.25);
   background: rgba(248,245,239,0.05);
   text-decoration: none;
-  color: var(--paper);
+  color: #f8f5ef;
   position: relative;
   transition: all 0.2s;
   font-family: 'Kalam', cursive;
@@ -896,17 +914,17 @@ h1.hero-title .name-highlight::after {
   padding: 6px 16px;
   border: 1.5px solid rgba(248,245,239,0.4);
   background: transparent;
-  color: var(--paper);
+  color: #f8f5ef;
   cursor: pointer;
   transition: all 0.2s;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
-.copy-btn:hover { background: var(--paper); color: var(--ink); }
+.copy-btn:hover { background: #f8f5ef; color: #1a1a1a; }
 
 footer {
-  background: var(--ink);
+  background: #1a1a1a;
   color: rgba(248,245,239,0.35);
   text-align: center;
   padding: 20px;

@@ -2,10 +2,20 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-import React, { useEffect } from 'react';
-import { Mail, Github, Linkedin, ExternalLink } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Mail, Github, Linkedin, ExternalLink, Moon, Sun } from 'lucide-react';
 
 export default function App() {
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }, [isDark]);
+
   useEffect(() => {
     // Add scroll behavior for intersection observer
     const observer = new IntersectionObserver((entries) => {
@@ -34,6 +44,16 @@ export default function App() {
           <li><a href="#skills">Skills</a></li>
           <li><a href="#journey">Journey</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li>
+            <button 
+              onClick={() => setIsDark(!isDark)}
+              className="theme-toggle"
+              aria-label="Toggle theme"
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink)' }}
+            >
+              {isDark ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -65,7 +85,7 @@ export default function App() {
         <div className="hero-art">
           <div className="profile-frame">
             <div className="frame-border"></div>
-            <img src="/profile_img.jpeg" alt="Rahul Kumar" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '3px', filter: 'grayscale(20%) contrast(1.05)', mixBlendMode: 'multiply' }} />
+            <img src="/profile_img.jpeg" alt="Rahul Kumar" />
             <div className="tape" style={{ top: '-10px', left: '50%', transform: 'translateX(-50%) rotate(-2deg)', width: '80px', height: '24px' }}></div>
             
             <div className="note-card green-note" style={{ bottom: '-15px', right: '-15px' }}>
